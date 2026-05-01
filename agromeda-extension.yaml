@@ -1,0 +1,33 @@
+schema_version: "1.0"
+name: trazabilidad
+version: 1.0.0
+publisher: agromeda
+display_name: { es: Trazabilidad, en: Traceability }
+description:
+  es: Trazabilidad lote-por-lote del cultivo. QR único por lote para exportación, certificación orgánica y mercados premium.
+  en: Lot-by-lot crop traceability. Per-lot QR for export, organic certification and premium markets.
+license: Proprietary
+repository_url: https://github.com/Agromeda/extensions-official-trazabilidad
+categories: [commercialization, reporting]
+min_app_version: "2.0.0"
+target_size_kb_max: 1536
+permissions: [read:active_parcel, read:milpa_history, read:bodega_stock, read:gallery, write:activity_log, device:camera, ai_edit:invoke, ai_chat:context, storage:local]
+pricing: { model: subscription, tier_required: Básico }
+contributes:
+  sidebar_entries:
+    - { id: traza_main, label: { es: Trazabilidad, en: Traceability }, icon: qr_code_2, route: /trazabilidad, order: 330 }
+  screens:
+    - { id: traza_dashboard, route: /trazabilidad, runtime: declarative, entry: ui/dashboard.yaml }
+    - { id: traza_lot, route: /trazabilidad/lote/:lotId, runtime: declarative, entry: ui/lot.yaml }
+    - { id: traza_public, route: /trazabilidad/publico/:lotId, runtime: declarative, entry: ui/public.yaml }
+  milpa_topics:
+    - knowledge/trazabilidad-certificaciones.milpa-pack.yaml
+  ai_edit_handlers:
+    - action_key: trazabilidad.lot.create
+      label: { es: Crear lote trazable, en: Create traceable lot }
+      category: commercialization
+      fields:
+        - { name: parcel_id, type: parcel_id, required: true }
+        - { name: harvest_id, type: string, required: true }
+        - { name: lot_volume_kg, type: number, required: true }
+        - { name: certifications, type: multi_select, enum_values: [organico_usda, organico_ue, gap, primus, globalgap, fair_trade] }
